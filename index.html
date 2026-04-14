@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INTUITIONAI — AI-Powered Tools & Digital Services</title>
+  <meta name="description" content="INTUITIONAI builds AI-powered software tools and digital services that help people work smarter and get more done." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:           #F2EFE5;
+      --bg-soft:      #F8F5EB;
+      --card:         #FFFDF6;
+      --ink:          #1C1B17;
+      --ink-soft:     #4A4840;
+      --ink-muted:    #7A786E;
+      --line:         #E3DECF;
+      --blue:         #7BA5F0;
+      --blue-ink:     #3C6FD1;
+      --peach:        #F4A88B;
+      --mint:         #9FD4B4;
+      --butter:       #F5D76E;
+      --lilac:        #C8B6E2;
+      --rose:         #F2B5C1;
+
+      --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+      --font-body:    "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+      --radius-s: 14px;
+      --radius-m: 22px;
+      --radius-l: 32px;
+
+      --shadow-soft: 0 1px 0 rgba(28,27,23,.04), 0 10px 30px -18px rgba(28,27,23,.18);
+      --shadow-card: 0 1px 0 rgba(28,27,23,.05), 0 24px 60px -28px rgba(28,27,23,.22);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+
+    /* subtle paper grain */
+    body::before {
+      content: "";
+      position: fixed; inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 15%, rgba(245,215,110,.18), transparent 40%),
+        radial-gradient(circle at 85% 10%, rgba(200,182,226,.15), transparent 42%),
+        radial-gradient(circle at 90% 85%, rgba(159,212,180,.18), transparent 45%),
+        radial-gradient(circle at 10% 90%, rgba(244,168,139,.15), transparent 45%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    body::after {
+      content: "";
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.05 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+      opacity: .6;
+      pointer-events: none;
+      mix-blend-mode: multiply;
+      z-index: 0;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img, svg { display: block; max-width: 100%; }
+
+    .wrap {
+      position: relative;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 28px;
+      z-index: 1;
+    }
+
+    /* ---------- NAV ---------- */
+    .nav {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 0 10px;
+      z-index: 10;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 22px;
+      letter-spacing: -0.01em;
+    }
+    .brand-dot {
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ffffff 0 22%, var(--butter) 30% 60%, var(--peach) 62% 100%);
+      box-shadow: inset -3px -4px 6px rgba(28,27,23,.15), 0 2px 0 rgba(28,27,23,.06);
+    }
+    .menu {
+      display: flex; gap: 34px;
+      font-weight: 500;
+      color: var(--ink-soft);
+    }
+    .menu a { position: relative; padding: 6px 2px; }
+    .menu a:hover { color: var(--ink); }
+    .menu a::after {
+      content: ""; position: absolute; left: 2px; right: 2px; bottom: 0;
+      height: 2px; background: var(--butter); border-radius: 2px;
+      transform: scaleX(0); transform-origin: left;
+      transition: transform .35s cubic-bezier(.2,.8,.2,1);
+    }
+    .menu a:hover::after { transform: scaleX(1); }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 15px;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+      font-family: var(--font-body);
+    }
+    .btn-primary {
+      background: var(--blue);
+      color: #fff;
+      box-shadow: 0 6px 0 var(--blue-ink), 0 14px 24px -10px rgba(60,111,209,.6);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 0 var(--blue-ink), 0 18px 30px -10px rgba(60,111,209,.55); }
+    .btn-primary:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--blue-ink); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink);
+      border-color: var(--line);
+    }
+    .btn-ghost:hover { background: var(--card); }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      position: relative;
+      padding: 40px 0 80px;
+      text-align: center;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 13px; font-weight: 600;
+      color: var(--ink-soft);
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 8px 16px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 22px;
+    }
+    .eyebrow .pulse {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 0 0 rgba(159,212,180,.7);
+      animation: pulse 2.2s infinite;
+    }
+    @keyframes pulse {
+      0%   { box-shadow: 0 0 0 0 rgba(159,212,180,.7); }
+      70%  { box-shadow: 0 0 0 10px rgba(159,212,180,0); }
+      100% { box-shadow: 0 0 0 0 rgba(159,212,180,0); }
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: clamp(42px, 6vw, 76px);
+      line-height: 1.02;
+      letter-spacing: -0.025em;
+      margin: 0 auto 18px;
+      max-width: 18ch;
+    }
+    .hero h1 em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--blue-ink);
+      position: relative;
+      display: inline-block;
+    }
+    .hero h1 em::after {
+      content: "";
+      position: absolute; left: 2%; right: 2%; bottom: 6%;
+      height: 14px;
+      background: var(--butter);
+      border-radius: 14px;
+      z-index: -1;
+      transform: skewX(-6deg);
+    }
+    .hero p.lead {
+      font-size: 19px;
+      color: var(--ink-soft);
+      max-width: 56ch;
+      margin: 0 auto 34px;
+    }
+    .hero-ctas {
+      display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
+      margin-bottom: 56px;
+    }
+
+    /* mascot illustration */
+    .scene {
+      position: relative;
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      aspect-ratio: 16 / 9;
+    }
+    .scene svg { width: 100%; height: 100%; overflow: visible; }
+
+    .float { animation: float 5s ease-in-out infinite; }
+    .float.d1 { animation-delay: .2s; }
+    .float.d2 { animation-delay: .6s; }
+    .float.d3 { animation-delay: 1s; }
+    .float.d4 { animation-delay: 1.4s; }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50%     { transform: translateY(-6px); }
+    }
+
+    /* ---------- SECTION PRIMITIVES ---------- */
+    section { position: relative; padding: 90px 0; z-index: 1; }
+    .kicker {
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--blue-ink);
+      margin-bottom: 14px;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: clamp(32px, 4.2vw, 52px);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin: 0 0 14px;
+      max-width: 22ch;
+    }
+    .section-sub {
+      font-size: 18px;
+      color: var(--ink-soft);
+      max-width: 60ch;
+      margin: 0;
+    }
+    .section-head { margin-bottom: 56px; }
+    .section-head.center { text-align: center; }
+    .section-head.center .section-title,
+    .section-head.center .section-sub { margin-left: auto; margin-right: auto; }
+
+    /* ---------- PRODUCT CARDS ---------- */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-l);
+      padding: 34px 30px 32px;
+      box-shadow: var(--shadow-soft);
+      transition: transform .4s cubic-bezier(.2,.8,.2,1), box-shadow .4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-card); }
+    .card::before {
+      content: "";
+      position: absolute;
+      top: -40%; right: -20%;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      opacity: .55;
+      filter: blur(4px);
+      z-index: 0;
+      transition: transform .6s ease;
+    }
+    .card:hover::before { transform: scale(1.15); }
+    .card.c1::before { background: radial-gradient(circle, var(--butter), transparent 65%); }
+    .card.c2::before { background: radial-gradient(circle, var(--mint),   transparent 65%); }
+    .card.c3::before { background: radial-gradient(circle, var(--rose),   transparent 65%); }
+
+    .card-icon {
+      position: relative;
+      width: 54px; height: 54px;
+      display: grid; place-items: center;
+      border-radius: 18px;
+      background: var(--bg-soft);
+      border: 1px solid var(--line);
+      margin-bottom: 22px;
+      z-index: 1;
+    }
+    .card h3 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 24px;
+      letter-spacing: -0.01em;
+      margin: 0 0 10px;
+      position: relative; z-index: 1;
+    }
+    .card p {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 15.5px;
+      position: relative; z-index: 1;
+    }
+
+    /* ---------- FEATURES (split row) ---------- */
+    .split {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .feature-list {
+      list-style: none;
+      padding: 0; margin: 26px 0 0;
+      display: grid;
+      gap: 18px;
+    }
+    .feature-list li {
+      display: flex; gap: 14px; align-items: flex-start;
+      padding: 18px 20px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-m);
+      box-shadow: var(--shadow-soft);
+    }
+    .feature-list .bullet {
+      flex: 0 0 34px; height: 34px;
+      border-radius: 10px;
+      display: grid; place-items: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--ink);
+    }
+    .feature-list li:nth-child(1) .bullet { background: var(--butter); }
+    .feature-list li:nth-child(2) .bullet { background: var(--mint); }
+    .feature-list li:nth-child(3) .bullet { background: var(--rose); }
+    .feature-list li:nth-child(4) .bullet { background: var(--lilac); }
+    .feature-list strong {
+      display: block;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 16px;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+    .feature-list span {
+      font-size: 14.5px;
+      color: var(--ink-muted);
+    }
+
+    .split-visual {
+      position: relative;
+      aspect-ratio: 1/1;
+      background: linear-gradient(160deg, #FFFDF6, #F4EFDD);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-l);
+      padding: 30px;
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+    .split-visual::after {
+      content: "";
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 80% 20%, rgba(123,165,240,.35), transparent 50%),
+        radial-gradient(circle at 20% 80%, rgba(244,168,139,.25), transparent 55%);
+      pointer-events: none;
+    }
+
+    /* ---------- ABOUT ---------- */
+    .about {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-l);
+      padding: 64px 60px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+    .about::before, .about::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(50px);
+      opacity: .55;
+      pointer-events: none;
+    }
+    .about::before { top: -80px; left: -60px; width: 260px; height: 260px; background: var(--butter); }
+    .about::after  { bottom: -80px; right: -60px; width: 280px; height: 280px; background: var(--mint); }
+    .about > * { position: relative; z-index: 1; }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: start;
+    }
+    .about-grid p {
+      font-size: 17px;
+      color: var(--ink-soft);
+      margin: 0 0 14px;
+    }
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-top: 10px;
+    }
+    .stat {
+      background: var(--bg-soft);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-m);
+      padding: 22px;
+    }
+    .stat .n {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 38px;
+      line-height: 1;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+    .stat .l {
+      margin-top: 8px;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+    }
+
+    /* ---------- CONTACT ---------- */
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 40px;
+      align-items: stretch;
+    }
+    .contact-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-l);
+      padding: 44px 46px;
+      box-shadow: var(--shadow-soft);
+    }
+    .contact-item {
+      display: flex; gap: 18px; align-items: flex-start;
+      padding: 22px 0;
+      border-bottom: 1px dashed var(--line);
+    }
+    .contact-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .contact-item:first-child { padding-top: 0; }
+    .contact-icon {
+      flex: 0 0 46px; height: 46px;
+      border-radius: 14px;
+      display: grid; place-items: center;
+      background: var(--bg-soft);
+      border: 1px solid var(--line);
+    }
+    .contact-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+    .contact-value {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: 20px;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+    .contact-value.mono {
+      font-family: var(--font-body);
+      font-size: 16.5px;
+      font-weight: 500;
+    }
+
+    .map-card {
+      background: linear-gradient(160deg, var(--bg-soft), #EFE9D4);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-l);
+      padding: 34px;
+      box-shadow: var(--shadow-soft);
+      display: flex; flex-direction: column; justify-content: space-between;
+      min-height: 340px;
+      position: relative;
+      overflow: hidden;
+    }
+    .map-card svg.pin {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%,-60%);
+    }
+    .map-card .tag {
+      position: relative;
+      z-index: 1;
+    }
+    .map-card .tag h4 {
+      font-family: var(--font-display);
+      font-size: 22px;
+      margin: 0 0 4px;
+      font-weight: 600;
+    }
+    .map-card .tag p {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 14px;
+    }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      position: relative;
+      padding: 60px 0 50px;
+      border-top: 1px solid var(--line);
+      margin-top: 60px;
+    }
+    .foot {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 20px;
+    }
+    .foot-links {
+      display: flex; gap: 28px;
+      color: var(--ink-muted);
+      font-size: 14.5px;
+    }
+    .foot-links a:hover { color: var(--ink); }
+    .foot p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 960px) {
+      .menu { display: none; }
+      .cards { grid-template-columns: 1fr; }
+      .split { grid-template-columns: 1fr; gap: 40px; }
+      .about { padding: 44px 28px; }
+      .about-grid { grid-template-columns: 1fr; gap: 30px; }
+      .contact-wrap { grid-template-columns: 1fr; }
+      .contact-card { padding: 34px 26px; }
+      section { padding: 70px 0; }
+    }
+    @media (max-width: 540px) {
+      .wrap { padding: 0 20px; }
+      .hero { padding: 20px 0 50px; }
+      .about-stats { grid-template-columns: 1fr; }
+    }
+
+    /* reveal-on-load stagger */
+    .reveal { opacity: 0; transform: translateY(14px); animation: reveal .9s cubic-bezier(.2,.8,.2,1) forwards; }
+    .reveal.r1 { animation-delay: .05s; }
+    .reveal.r2 { animation-delay: .15s; }
+    .reveal.r3 { animation-delay: .25s; }
+    .reveal.r4 { animation-delay: .35s; }
+    .reveal.r5 { animation-delay: .45s; }
+    .reveal.r6 { animation-delay: .55s; }
+    @keyframes reveal {
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============ HEADER / NAV ============ -->
+  <header class="wrap">
+    <nav class="nav">
+      <a class="brand reveal r1" href="#">
+        <span class="brand-dot"></span>
+        <span>INTUITION<span style="color: var(--blue-ink)">AI</span></span>
+      </a>
+      <div class="menu reveal r2">
+        <a href="#product">Product</a>
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a href="#contact" class="btn btn-primary reveal r3">Get in touch →</a>
+    </nav>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <main class="wrap hero">
+    <div class="eyebrow reveal r2">
+      <span class="pulse"></span>
+      AI-powered tools & digital services
+    </div>
+
+    <h1 class="reveal r3">
+      Software that thinks <em>with you</em>, not for you.
+    </h1>
+    <p class="lead reveal r4">
+      INTUITIONAI builds friendly AI tools and digital services that help people
+      improve productivity, make better decisions, and get real work done — without
+      the noise.
+    </p>
+
+    <div class="hero-ctas reveal r5">
+      <a href="#product" class="btn btn-primary">Explore our tools</a>
+      <a href="#about" class="btn btn-ghost">About the company</a>
+    </div>
+
+    <!-- illustrated mascot scene -->
+    <div class="scene reveal r6" aria-hidden="true">
+      <svg viewBox="0 0 720 405" xmlns="http://www.w3.org/2000/svg">
+        <!-- soft backdrop -->
+        <defs>
+          <radialGradient id="spot" cx="50%" cy="55%" r="55%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity=".9"/>
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1C1B17" flood-opacity=".15"/>
+          </filter>
+        </defs>
+        <ellipse cx="360" cy="230" rx="320" ry="120" fill="url(#spot)"/>
+
+        <!-- desk line -->
+        <path d="M90 300 Q360 320 630 300" stroke="#E3DECF" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+        <!-- sparkles -->
+        <g opacity=".85">
+          <path d="M120 70 l5 12 l12 5 l-12 5 l-5 12 l-5 -12 l-12 -5 l12 -5z" fill="#F5D76E"/>
+          <path d="M600 80 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4z" fill="#F4A88B"/>
+          <circle cx="560" cy="40" r="4" fill="#C8B6E2"/>
+          <circle cx="170" cy="45" r="5" fill="#9FD4B4"/>
+          <path d="M670 200 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4z" fill="#F5D76E"/>
+        </g>
+
+        <!-- chart board (left) -->
+        <g filter="url(#shadow)" class="float d1">
+          <rect x="40" y="120" width="150" height="110" rx="14" fill="#FFFDF6" stroke="#E3DECF"/>
+          <rect x="56" y="138" width="50" height="8" rx="4" fill="#E3DECF"/>
+          <polyline points="58,210 80,180 100,195 122,160 144,175 168,140" fill="none" stroke="#3C6FD1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="168" cy="140" r="4" fill="#F4A88B"/>
+        </g>
+
+        <!-- mascot 1 — pink/peach, holding a clipboard -->
+        <g class="float d2">
+          <ellipse cx="175" cy="310" rx="44" ry="6" fill="#1C1B17" opacity=".08"/>
+          <circle cx="175" cy="260" r="44" fill="#F2B5C1" stroke="#1C1B17" stroke-width="2"/>
+          <!-- cap -->
+          <path d="M140 240 Q175 200 210 240 L210 250 L140 250 Z" fill="#E07F8E" stroke="#1C1B17" stroke-width="2"/>
+          <rect x="140" y="248" width="70" height="5" fill="#E07F8E" stroke="#1C1B17" stroke-width="2"/>
+          <!-- eyes -->
+          <circle cx="163" cy="262" r="4" fill="#1C1B17"/>
+          <circle cx="187" cy="262" r="4" fill="#1C1B17"/>
+          <circle cx="164.5" cy="260.5" r="1.2" fill="#fff"/>
+          <circle cx="188.5" cy="260.5" r="1.2" fill="#fff"/>
+          <!-- mouth -->
+          <path d="M169 274 Q175 280 181 274" stroke="#1C1B17" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <!-- cheeks -->
+          <circle cx="155" cy="272" r="3" fill="#F68A9E" opacity=".7"/>
+          <circle cx="195" cy="272" r="3" fill="#F68A9E" opacity=".7"/>
+          <!-- arm + clipboard -->
+          <rect x="205" y="282" width="26" height="32" rx="3" fill="#FFFDF6" stroke="#1C1B17" stroke-width="2"/>
+          <rect x="210" y="290" width="16" height="2" fill="#9FD4B4"/>
+          <rect x="210" y="296" width="12" height="2" fill="#C8B6E2"/>
+          <rect x="210" y="302" width="14" height="2" fill="#F5D76E"/>
+        </g>
+
+        <!-- mascot 2 — cream, with laptop -->
+        <g class="float d3">
+          <ellipse cx="290" cy="315" rx="48" ry="6" fill="#1C1B17" opacity=".08"/>
+          <circle cx="290" cy="275" r="38" fill="#F8ECD5" stroke="#1C1B17" stroke-width="2"/>
+          <!-- hat -->
+          <path d="M260 258 Q290 228 320 258" fill="#E6C98A" stroke="#1C1B17" stroke-width="2"/>
+          <ellipse cx="290" cy="258" rx="34" ry="5" fill="#E6C98A" stroke="#1C1B17" stroke-width="2"/>
+          <!-- face -->
+          <circle cx="280" cy="278" r="3.5" fill="#1C1B17"/>
+          <circle cx="300" cy="278" r="3.5" fill="#1C1B17"/>
+          <path d="M284 287 Q290 292 296 287" stroke="#1C1B17" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <circle cx="272" cy="285" r="2.5" fill="#F4A88B" opacity=".6"/>
+          <circle cx="308" cy="285" r="2.5" fill="#F4A88B" opacity=".6"/>
+          <!-- laptop -->
+          <rect x="258" y="300" width="64" height="22" rx="3" fill="#C8C2AE" stroke="#1C1B17" stroke-width="2"/>
+          <rect x="262" y="304" width="56" height="14" rx="2" fill="#7BA5F0"/>
+          <rect x="266" y="308" width="22" height="2" fill="#fff" opacity=".9"/>
+          <rect x="266" y="312" width="14" height="2" fill="#fff" opacity=".7"/>
+        </g>
+
+        <!-- mascot 3 (center, large) — waving, the hero -->
+        <g class="float">
+          <ellipse cx="360" cy="300" rx="62" ry="7" fill="#1C1B17" opacity=".1"/>
+          <!-- body -->
+          <circle cx="360" cy="240" r="58" fill="#FFFDF6" stroke="#1C1B17" stroke-width="2.5"/>
+          <!-- cap -->
+          <path d="M305 212 Q360 155 415 212 L415 224 L305 224 Z" fill="#F4A88B" stroke="#1C1B17" stroke-width="2.5"/>
+          <rect x="305" y="220" width="110" height="6" fill="#F4A88B" stroke="#1C1B17" stroke-width="2.5"/>
+          <circle cx="360" cy="183" r="5" fill="#F5D76E" stroke="#1C1B17" stroke-width="2"/>
+          <!-- eyes -->
+          <circle cx="342" cy="240" r="5.5" fill="#1C1B17"/>
+          <circle cx="378" cy="240" r="5.5" fill="#1C1B17"/>
+          <circle cx="344" cy="238" r="1.7" fill="#fff"/>
+          <circle cx="380" cy="238" r="1.7" fill="#fff"/>
+          <!-- mouth -->
+          <path d="M350 255 Q360 265 370 255" stroke="#1C1B17" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <!-- cheeks -->
+          <circle cx="328" cy="252" r="3.5" fill="#F4A88B" opacity=".7"/>
+          <circle cx="392" cy="252" r="3.5" fill="#F4A88B" opacity=".7"/>
+          <!-- waving arm -->
+          <circle cx="418" cy="215" r="10" fill="#FFFDF6" stroke="#1C1B17" stroke-width="2.5"/>
+          <!-- lightbulb idea -->
+          <g transform="translate(360 120)">
+            <circle r="18" fill="#F5D76E" stroke="#1C1B17" stroke-width="2"/>
+            <rect x="-6" y="14" width="12" height="5" rx="1" fill="#C8C2AE" stroke="#1C1B17" stroke-width="2"/>
+            <path d="M-5 -3 Q0 -10 5 -3" stroke="#1C1B17" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          </g>
+        </g>
+
+        <!-- mascot 4 — blue, glasses, excited -->
+        <g class="float d2">
+          <ellipse cx="470" cy="315" rx="48" ry="6" fill="#1C1B17" opacity=".08"/>
+          <circle cx="470" cy="272" r="40" fill="#7BA5F0" stroke="#1C1B17" stroke-width="2"/>
+          <!-- glasses -->
+          <circle cx="458" cy="272" r="9" fill="none" stroke="#1C1B17" stroke-width="2"/>
+          <circle cx="482" cy="272" r="9" fill="none" stroke="#1C1B17" stroke-width="2"/>
+          <line x1="467" y1="272" x2="473" y2="272" stroke="#1C1B17" stroke-width="2"/>
+          <circle cx="458" cy="272" r="2.5" fill="#1C1B17"/>
+          <circle cx="482" cy="272" r="2.5" fill="#1C1B17"/>
+          <!-- mouth -->
+          <path d="M463 286 Q470 293 477 286" stroke="#1C1B17" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <!-- chat bubbles above -->
+          <g>
+            <rect x="440" y="208" width="62" height="30" rx="10" fill="#FFFDF6" stroke="#1C1B17" stroke-width="2"/>
+            <path d="M470 238 l-4 8 l10 -8z" fill="#FFFDF6" stroke="#1C1B17" stroke-width="2"/>
+            <circle cx="454" cy="223" r="2.2" fill="#9FD4B4"/>
+            <rect x="462" y="219" width="32" height="3" fill="#E3DECF"/>
+            <rect x="462" y="225" width="22" height="3" fill="#E3DECF"/>
+          </g>
+        </g>
+
+        <!-- mascot 5 — mint, headphones -->
+        <g class="float d4">
+          <ellipse cx="580" cy="315" rx="44" ry="6" fill="#1C1B17" opacity=".08"/>
+          <circle cx="580" cy="275" r="38" fill="#9FD4B4" stroke="#1C1B17" stroke-width="2"/>
+          <!-- headphones -->
+          <path d="M544 275 Q544 238 580 238 Q616 238 616 275" stroke="#1C1B17" stroke-width="3" fill="none"/>
+          <rect x="538" y="270" width="12" height="18" rx="4" fill="#1C1B17"/>
+          <rect x="610" y="270" width="12" height="18" rx="4" fill="#1C1B17"/>
+          <!-- eyes -->
+          <circle cx="569" cy="278" r="3.5" fill="#1C1B17"/>
+          <circle cx="591" cy="278" r="3.5" fill="#1C1B17"/>
+          <path d="M574 288 Q580 293 586 288" stroke="#1C1B17" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <!-- tablet -->
+          <rect x="555" y="300" width="50" height="18" rx="3" fill="#FFFDF6" stroke="#1C1B17" stroke-width="2"/>
+          <rect x="560" y="305" width="18" height="2" fill="#F4A88B"/>
+          <rect x="560" y="309" width="30" height="2" fill="#C8B6E2"/>
+          <rect x="560" y="313" width="22" height="2" fill="#F5D76E"/>
+        </g>
+
+        <!-- small plants -->
+        <g class="float d1">
+          <rect x="35" y="280" width="26" height="24" rx="3" fill="#E6C98A" stroke="#1C1B17" stroke-width="2"/>
+          <path d="M48 280 Q40 258 36 270 M48 280 Q56 252 62 268 M48 280 Q48 248 48 260" stroke="#5B8D6E" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </g>
+        <g class="float d3">
+          <rect x="655" y="282" width="24" height="22" rx="3" fill="#E6C98A" stroke="#1C1B17" stroke-width="2"/>
+          <path d="M667 282 Q660 260 656 272 M667 282 Q674 256 680 270" stroke="#5B8D6E" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
+  </main>
+
+  <!-- ============ PRODUCT ============ -->
+  <section id="product" class="wrap">
+    <div class="section-head center">
+      <div class="kicker">What we build</div>
+      <h2 class="section-title">AI-powered tools &amp; digital services</h2>
+      <p class="section-sub">
+        INTUITIONAI designs friendly, focused software that uses modern AI to help
+        individuals and teams move faster on the work that matters.
+      </p>
+    </div>
+
+    <div class="cards">
+      <article class="card c1">
+        <div class="card-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1C1B17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+            <circle cx="12" cy="12" r="4"/>
+          </svg>
+        </div>
+        <h3>Productivity Assistants</h3>
+        <p>Task planners, writing helpers and focus tools that turn messy intentions into clear, actionable steps.</p>
+      </article>
+
+      <article class="card c2">
+        <div class="card-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1C1B17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="16" rx="3"/>
+            <path d="M7 9h10M7 13h7M7 17h4"/>
+          </svg>
+        </div>
+        <h3>Content &amp; Research Tools</h3>
+        <p>Research summarizers, outline generators and drafting assistants that save hours on everyday knowledge work.</p>
+      </article>
+
+      <article class="card c3">
+        <div class="card-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1C1B17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>
+          </svg>
+        </div>
+        <h3>Digital Services</h3>
+        <p>Subscription-based online software delivered as self-serve web apps, with clear pricing and transparent billing.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ FEATURES ============ -->
+  <section id="features" class="wrap">
+    <div class="split">
+      <div>
+        <div class="kicker">Why INTUITIONAI</div>
+        <h2 class="section-title">Thoughtful AI, used on purpose.</h2>
+        <p class="section-sub">
+          We build software that is honest about what AI is good at — and what it isn't.
+          Our products are designed to be calm, useful and easy to trust.
+        </p>
+
+        <ul class="feature-list">
+          <li>
+            <span class="bullet">01</span>
+            <div>
+              <strong>Friendly, focused interfaces</strong>
+              <span>Clean experiences that stay out of your way so you can do the work.</span>
+            </div>
+          </li>
+          <li>
+            <span class="bullet">02</span>
+            <div>
+              <strong>Privacy by default</strong>
+              <span>We only collect what we need, and we tell you what we do with it.</span>
+            </div>
+          </li>
+          <li>
+            <span class="bullet">03</span>
+            <div>
+              <strong>Transparent pricing</strong>
+              <span>Clear subscription plans, secure card payments, easy cancellation.</span>
+            </div>
+          </li>
+          <li>
+            <span class="bullet">04</span>
+            <div>
+              <strong>Human support</strong>
+              <span>Real people reply to real emails — not a maze of chatbots.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="split-visual">
+        <svg viewBox="0 0 400 400" style="position:relative; z-index:1;">
+          <!-- concentric friendly shapes -->
+          <circle cx="200" cy="210" r="150" fill="#FFFDF6" stroke="#E3DECF" stroke-width="2"/>
+          <circle cx="200" cy="210" r="110" fill="none" stroke="#E3DECF" stroke-width="2" stroke-dasharray="3 6"/>
+          <circle cx="200" cy="210" r="70" fill="#F8ECD5"/>
+          <!-- center brain/face -->
+          <g transform="translate(200 210)">
+            <circle r="50" fill="#FFFDF6" stroke="#1C1B17" stroke-width="2.5"/>
+            <circle cx="-15" cy="-5" r="5" fill="#1C1B17"/>
+            <circle cx="15" cy="-5" r="5" fill="#1C1B17"/>
+            <circle cx="-13" cy="-7" r="1.5" fill="#fff"/>
+            <circle cx="17" cy="-7" r="1.5" fill="#fff"/>
+            <path d="M-12 12 Q0 22 12 12" stroke="#1C1B17" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <circle cx="-28" cy="6" r="4" fill="#F4A88B" opacity=".7"/>
+            <circle cx="28" cy="6" r="4" fill="#F4A88B" opacity=".7"/>
+          </g>
+          <!-- orbiting badges -->
+          <g class="float">
+            <circle cx="80" cy="160" r="22" fill="#F5D76E" stroke="#1C1B17" stroke-width="2"/>
+            <path d="M72 160 l6 6 l12 -12" stroke="#1C1B17" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <g class="float d2">
+            <circle cx="330" cy="140" r="22" fill="#9FD4B4" stroke="#1C1B17" stroke-width="2"/>
+            <path d="M320 140 l6 -8 l8 10 l6 -6" stroke="#1C1B17" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <g class="float d3">
+            <circle cx="100" cy="300" r="22" fill="#C8B6E2" stroke="#1C1B17" stroke-width="2"/>
+            <circle cx="100" cy="300" r="5" fill="#1C1B17"/>
+            <circle cx="100" cy="300" r="10" fill="none" stroke="#1C1B17" stroke-width="2"/>
+          </g>
+          <g class="float d4">
+            <circle cx="320" cy="310" r="22" fill="#F4A88B" stroke="#1C1B17" stroke-width="2"/>
+            <path d="M310 305 h20 M310 312 h14 M310 319 h18" stroke="#1C1B17" stroke-width="2.5" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about" class="wrap">
+    <div class="about">
+      <div class="section-head">
+        <div class="kicker">About us</div>
+        <h2 class="section-title">A small team building calm AI software.</h2>
+      </div>
+
+      <div class="about-grid">
+        <div>
+          <p>
+            INTUITIONAI builds software tools that help users improve productivity
+            using AI technology. We are a small, independent team based in the Greater
+            Boston area, shipping focused web apps and digital services that put real
+            usefulness ahead of hype.
+          </p>
+          <p>
+            Everything we make is delivered online as self-serve software. Customers
+            subscribe through our website, pay securely by card, and can manage or
+            cancel their subscription at any time from their account.
+          </p>
+        </div>
+
+        <div class="about-stats">
+          <div class="stat">
+            <div class="n">AI-first</div>
+            <div class="l">Product philosophy</div>
+          </div>
+          <div class="stat">
+            <div class="n">100%</div>
+            <div class="l">Digital delivery</div>
+          </div>
+          <div class="stat">
+            <div class="n">Self-serve</div>
+            <div class="l">Subscriptions</div>
+          </div>
+          <div class="stat">
+            <div class="n">USA</div>
+            <div class="l">Based in Massachusetts</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact" class="wrap">
+    <div class="section-head center">
+      <div class="kicker">Contact</div>
+      <h2 class="section-title">We’d love to hear from you.</h2>
+      <p class="section-sub">
+        Questions, support requests, partnership ideas — send us a note and a real
+        person will get back to you.
+      </p>
+    </div>
+
+    <div class="contact-wrap">
+      <div class="contact-card">
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1C1B17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="5" width="18" height="14" rx="2"/>
+              <path d="M3 7l9 6l9-6"/>
+            </svg>
+          </div>
+          <div>
+            <div class="contact-label">Email</div>
+            <a href="mailto:contact.intuitionai@gmail.com" class="contact-value mono">contact.intuitionai@gmail.com</a>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1C1B17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+          </div>
+          <div>
+            <div class="contact-label">Business address</div>
+            <div class="contact-value">50 Halcyon Rd</div>
+            <div class="contact-value mono" style="font-size:15px; color: var(--ink-soft);">Newton Center, MA 02459, US</div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1C1B17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 6v6l4 2"/>
+            </svg>
+          </div>
+          <div>
+            <div class="contact-label">Support hours</div>
+            <div class="contact-value mono" style="font-size:15.5px;">Monday – Friday, 9:00 – 18:00 ET</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="map-card">
+        <svg class="pin" width="180" height="180" viewBox="0 0 200 200">
+          <circle cx="100" cy="100" r="80" fill="#FFFDF6" opacity=".6"/>
+          <circle cx="100" cy="100" r="60" fill="none" stroke="#E3DECF" stroke-width="2" stroke-dasharray="3 5"/>
+          <g transform="translate(100 95)">
+            <path d="M0 -38 C 22 -38, 32 -18, 32 0 C 32 22, 0 52, 0 52 C 0 52, -32 22, -32 0 C -32 -18, -22 -38, 0 -38 Z" fill="#F4A88B" stroke="#1C1B17" stroke-width="2.5"/>
+            <circle cx="0" cy="-2" r="11" fill="#FFFDF6" stroke="#1C1B17" stroke-width="2.5"/>
+          </g>
+        </svg>
+        <div class="tag" style="align-self:flex-start;">
+          <h4>Headquarters</h4>
+          <p>Newton Center, Massachusetts</p>
+        </div>
+        <div class="tag" style="align-self:flex-end; text-align:right;">
+          <h4>INTUITIONAI</h4>
+          <p>Digital services · Est. in the US</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="wrap">
+    <div class="foot">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>INTUITION<span style="color: var(--blue-ink)">AI</span></span>
+      </div>
+      <div class="foot-links">
+        <a href="#product">Product</a>
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <p>© 2026 INTUITIONAI. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
